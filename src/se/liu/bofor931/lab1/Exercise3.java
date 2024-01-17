@@ -1,7 +1,5 @@
 package se.liu.bofor931.lab1;
 
-import javax.swing.*;
-
 public class Exercise3
 {
     private final static int TABELL = 5;
