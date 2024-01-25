@@ -12,6 +12,5 @@ public enum SquareType
 	for (int i = 0; i < 25; i++) {
 	    System.out.println(squareTypes[(rnd.nextInt(8))]);
 	}
-
     }
 }

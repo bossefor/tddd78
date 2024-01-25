@@ -2,13 +2,12 @@ package se.liu.bofor931.tetris;
 
 public class BoardToTextConverter
 {
-
-    public String convertToText(Board gameBoard) {
+    public String convertToText(Board board) {
 	StringBuilder builder = new StringBuilder();
-	for (int i = 0; i < gameBoard.getHeight(); i++) {
+	for (int i = 0; i < board.getHeight(); i++) {
 	    builder.append("\n");
-	    for (int j = 0; j < gameBoard.getWidth(); j++) {
-		switch (gameBoard.getSquareType(i, j)) {
+	    for (int j = 0; j < board.getWidth(); j++) {
+		switch (board.getSquareType(i, j)) {
 		    case SquareType.EMPTY:
 			builder.append("-");
 			break;
