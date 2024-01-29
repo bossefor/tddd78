@@ -1,13 +1,16 @@
 package se.liu.bofor931.tetris;
 
+import java.awt.*;
 import java.util.Random;
 
 public class Board
 {
     private SquareType[][] squares;
-    private int width;
     private int height;
+    private int width;
     private final static Random RND = new Random();
+    private Poly falling; // Null om inget värde anges?
+    private Point fallingPos; // (0, 0) om inget värde anges
 
     // Skapar ett nytt board
     public Board(final int height, final int width) { 	// Ändrat till height, width
@@ -29,6 +32,14 @@ public class Board
 	return height;
     }
 
+    public Poly getFalling() {
+	return falling;
+    }
+
+    public Point getFallingPos() {
+	return fallingPos;
+    }
+
     public SquareType getSquareType(int y, int x) { 	// Ändrat ordning på x & y
 	return squares[y][x]; 			// Döp om till height & width?
     }
@@ -43,7 +54,11 @@ public class Board
 	return squares;
     }
 
-    public static void main(String[] args) {
+    public SquareType getVisibleSquareAt(int x, int y) {
+	
+    }
+
+    public static void main(String[] args) { 		// Behövs denna längre?
 	Board newBoard = new Board(5, 5);	// Ändrat till height, width
     }
 }
