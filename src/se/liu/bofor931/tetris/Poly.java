@@ -2,13 +2,13 @@ package se.liu.bofor931.tetris;
 
 public class Poly
 {
-    private SquareType[][] block;
+    private SquareType[][] poly;
     //private int height;
     //private int width;
     private int length;
 
     public Poly(final SquareType[][] block) {
-        this.block = block;
+        this.poly = block;
         //this.height = height;
         //this.width = width;
         this.length = block.length;
@@ -18,7 +18,7 @@ public class Poly
         return length;
     }
 
-    public SquareType getFallingSquareType(int x, int y) {
-        return block[y][x];
+    public SquareType getPolySquareType(int x, int y) {
+        return poly[y][x];
     }
 }
