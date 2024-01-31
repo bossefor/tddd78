@@ -7,7 +7,7 @@ public class BoardToTextConverter
 	for (int i = 0; i < board.getHeight(); i++) {
 	    builder.append("\n");
 	    for (int j = 0; j < board.getWidth(); j++) {
-		switch (board.getSquareType(i, j)) {
+		switch (board.getVisibleSquareAt(i, j)) {
 		    case SquareType.EMPTY:
 			builder.append("-");
 			break;

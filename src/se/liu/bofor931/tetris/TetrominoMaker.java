@@ -14,9 +14,7 @@ public class TetrominoMaker
 	switch (n) {
 	    case 0:
 		block = new SquareType[4][4];
-		for (int i = 0; i < 4; i++) {
-		    block[1][i] = SquareType.I;
-		}
+		createBlockI(block);
 		break;
 	    case 1:
 		block = new SquareType[3][3];
@@ -64,5 +62,10 @@ public class TetrominoMaker
 	}
 	Poly newPoly = new Poly(block);
 	return newPoly;
+    }
+    private SquareType[][] createBlockI(SquareType[][] block) {
+	for (int i = 0; i < 4; i++) {
+	    return SquareType.I;
+	}
     }
 }

@@ -10,7 +10,7 @@ public class Board
     private int width;
     private final static Random RND = new Random();
     private Poly falling; // Null om inget värde anges?
-    private Point fallingPos; // (0, 0) om inget värde anges
+    private Point fallingPos = new Point(); // (0, 0) om inget värde anges
 
     // Skapar ett nytt board
     public Board(final int height, final int width) { 	// Ändrat till height, width
@@ -22,6 +22,9 @@ public class Board
 		squares[i][j] = SquareType.EMPTY;
 	    }
 	}
+	TetrominoMaker testPoly = new TetrominoMaker();
+	falling = testPoly.getPoly(0);
+	fallingPos.setLocation(3, 0);
     }
 
     public int getWidth() {
@@ -40,8 +43,8 @@ public class Board
 	return fallingPos;
     }
 
-    public SquareType getSquareType(int y, int x) { 	// Ändrat ordning på x & y
-	return squares[y][x]; 			// Döp om till height & width?
+    public SquareType getSquareType(int x, int y) { 	// Ändrat ordning på x & y. OBS ändrat tillbaks
+	return squares[y][x];
     }
 
     public SquareType[][] randomSquareType() {
@@ -55,7 +58,27 @@ public class Board
     }
 
     public SquareType getVisibleSquareAt(int x, int y) {
-	
+	falling = getFalling();
+	if (falling == null) {
+	    return getSquareType(x, y);	// board.getSquareType?
+	}
+	else {
+	    int x1 = getFallingPos().x;
+	    int y1 = getFallingPos().y;
+	    int x2 = x1 + falling.getLength();
+	    int y2 = y1 + falling.getLength();
+	    if ((x1 <= x && x <= x2) && (y1 <= y && y <= y2)) {
+		if (falling.getFallingSquareType((x - x1), (y - y1)) == SquareType.EMPTY) {
+		    return getSquareType(x, y);
+		}
+		else {
+		    return falling.getFallingSquareType((x - x1), (y - y1));
+		}
+	    }
+	    else {
+		return getSquareType(x, y);
+	    }
+	}
     }
 
     public static void main(String[] args) { 		// Behövs denna längre?
