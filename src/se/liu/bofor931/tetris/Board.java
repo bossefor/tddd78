@@ -24,7 +24,7 @@ public class Board
 	}
 	TetrominoMaker testPoly = new TetrominoMaker();
 	falling = testPoly.getPoly(0);
-	fallingPos.setLocation(0, 0); // Y är taskig ;(
+	fallingPos.setLocation(0, 0); // Blocken är omringade av empty-rutor *
     }
 
     public int getWidth() {
@@ -72,17 +72,16 @@ public class Board
 		    return getSquareType(x, y);
 		}
 		else {
-		    System.out.println((x-x1)+", "+(y-y1));
 		    return falling.getPolySquareType((x - x1), (y - y1));
 		}
 	    }
 	    else {
-		return getSquareType(x, y);	// Felhantering om x och/eller y ligger utanför brädet
+		return getSquareType(x, y);	// Felhantering om x och/eller y ligger utanför brädet?
 	    }
 	}
     }
 
     public static void main(String[] args) { 		// Behövs denna längre?
-	Board newBoard = new Board(5, 5);	// Ändrat till height, width
+	Board newBoard = new Board(5, 5);
     }
 }
