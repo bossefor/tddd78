@@ -31,10 +31,10 @@ public class Cal
 	    throw new IllegalArgumentException("Minutes must be between 0 and 59");
 	}
 	else if (Month.getMonthNumber(month) == -1) {
-	    throw new IllegalArgumentException("Month must be a valid month"); // Stor eller liten bokstav i månad?
+	    throw new IllegalArgumentException("Month must be a valid month"); 	// Stor eller liten bokstav i månad?
 	}
-	else if (Month.getMonthDays(month) < day) {
-	    throw new IllegalArgumentException(month + " does not have that many days");
+	else if ((day <= 0) || (day > Month.getMonthDays(month))) { 		// Rättat; om antalet dagar är 0 eller längre.
+	    throw new IllegalArgumentException(month + " does not have that day");
 	}
 	else {
 	    Month appMonth = new Month(month, Month.getMonthNumber(month), Month.getMonthDays(month)); // Stor eller liten bokstav i månad?

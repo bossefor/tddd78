@@ -5,8 +5,8 @@ import java.awt.*;
 
 public class TetrisViewer
 {
-    private Board viewingBoard;		// public?
-    private JFrame frame;		// Eller variabel?
+    private Board viewingBoard;
+    private JFrame frame;	// Eller variabel?
     private JTextArea textarea;
     private BoardToTextConverter textBoard;
 

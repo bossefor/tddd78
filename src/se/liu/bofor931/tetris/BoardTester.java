@@ -12,7 +12,7 @@ public class BoardTester
     private static void testRandom() {
 	Board testBoard = new Board(7, 10);
 	BoardToTextConverter boardVisualisation = new BoardToTextConverter();
-	for (int i = 0; i < 1; i++) {
+	for (int i = 0; i < 10; i++) {
 	    testBoard.randomSquareType();
 	    System.out.println(boardVisualisation.convertToText(testBoard));
 	}

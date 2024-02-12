@@ -2,15 +2,12 @@ package se.liu.bofor931.tetris;
 
 public class TetrominoMaker
 {
-    public TetrominoMaker() {
-    }
-
     public int getNumberOfTypes() {
 	SquareType[] squareTypes = SquareType.values();
 	return squareTypes.length;
     }
 
-    public Poly getPoly(int n) { // Dela upp i hjälpmetoder
+    public Poly getPoly(int n) {
 	SquareType[][] block;
 	switch (n) {
 	    case 0:

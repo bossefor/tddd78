@@ -9,7 +9,7 @@ public class Board
     private int height;
     private int width;
     private final static Random RND = new Random();
-    private Poly falling; // Null om inget värde anges?
+    private Poly falling;
     private Point fallingPos = new Point(); // (0, 0) om inget värde anges
 
     // Skapar ett nytt board
@@ -63,25 +63,28 @@ public class Board
 	    return getSquareType(x, y);
 	}
 	else {
-	    int x1 = getFallingPos().x;
-	    int y1 = getFallingPos().y;
-	    int x2 = x1 + falling.getLength() - 1;
-	    int y2 = y1 + falling.getLength() - 1;
-	    if ((x1 <= x && x <= x2) && (y1 <= y && y <= y2)) {
-		if (falling.getPolySquareType((x - x1), (y - y1)) == SquareType.EMPTY) {
+	    int fallingX1 = fallingPos.x;
+	    int fallingY1 = fallingPos.y;
+	    int fallingX2 = fallingX1 + falling.getLength() - 1;
+	    int fallingY2 = fallingY1 + falling.getLength() - 1;
+	    // Om x och y ligger innanför falling...
+	    if ((fallingX1 <= x && x <= fallingX2) && (fallingY1 <= y && y <= fallingY2)) {
+		// Om kvadraten är EMPTY, hämta från brädet, annars hämta blocktypen.
+		if (falling.getPolySquareType((x - fallingX1), (y - fallingY1)) == SquareType.EMPTY) {
 		    return getSquareType(x, y);
 		}
 		else {
-		    return falling.getPolySquareType((x - x1), (y - y1));
+		    return falling.getPolySquareType((x - fallingX1), (y - fallingY1));
 		}
 	    }
+	    // annars hämta från brädet.
 	    else {
-		return getSquareType(x, y);	// Felhantering om x och/eller y ligger utanför brädet?
+		return getSquareType(x, y);
 	    }
 	}
     }
-
-    public static void main(String[] args) { 		// Behövs denna längre?
+    // Behövs denna längre?
+    /* public static void main(String[] args) {
 	Board newBoard = new Board(5, 5);
-    }
+    } */
 }

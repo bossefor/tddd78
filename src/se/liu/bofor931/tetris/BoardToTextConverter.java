@@ -32,7 +32,6 @@ public class BoardToTextConverter
 		    case SquareType.L:
 			builder.append("=");
 			break;
-		    // default: ?
 		}
 	    }
 	}
