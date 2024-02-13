@@ -70,11 +70,12 @@ public class Board
 	    // Om x och y ligger innanför falling...
 	    if ((fallingX1 <= x && x <= fallingX2) && (fallingY1 <= y && y <= fallingY2)) {
 		// Om kvadraten är EMPTY, hämta från brädet, annars hämta blocktypen.
-		if (falling.getPolySquareType((x - fallingX1), (y - fallingY1)) == SquareType.EMPTY) {
+		final SquareType fallingType = falling.getPolySquareType((x - fallingX1), (y - fallingY1));
+		if (fallingType == SquareType.EMPTY) {
 		    return getSquareType(x, y);
 		}
 		else {
-		    return falling.getPolySquareType((x - fallingX1), (y - fallingY1));
+		    return fallingType;
 		}
 	    }
 	    // annars hämta från brädet.

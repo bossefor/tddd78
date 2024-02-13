@@ -6,15 +6,15 @@ public class BoardTester
 {
     private static void test() {
 	Board testBoard = new Board(7, 10);
-	BoardToTextConverter boardVisualisation = new BoardToTextConverter();
-	System.out.println(boardVisualisation.convertToText(testBoard));
+	BoardToTextConverter boardVisual = new BoardToTextConverter();
+	System.out.println(boardVisual.convertToText(testBoard));
     }
     private static void testRandom() {
 	Board testBoard = new Board(7, 10);
-	BoardToTextConverter boardVisualisation = new BoardToTextConverter();
+	BoardToTextConverter boardVisual = new BoardToTextConverter();
 	for (int i = 0; i < 10; i++) {
 	    testBoard.randomSquareType();
-	    System.out.println(boardVisualisation.convertToText(testBoard));
+	    System.out.println(boardVisual.convertToText(testBoard));
 	}
     }
     private static void testWindow() {

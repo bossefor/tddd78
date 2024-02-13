@@ -6,18 +6,14 @@ import java.awt.*;
 public class TetrisViewer
 {
     private Board viewingBoard;
-    private JFrame frame;	// Eller variabel?
-    private JTextArea textarea;
-    private BoardToTextConverter textBoard;
-
     public TetrisViewer(final Board viewingBoard) {
 	this.viewingBoard = viewingBoard;
     }
 
     public void show() {
-	frame = new JFrame("Tetris");
-	textarea = new JTextArea(viewingBoard.getHeight(),viewingBoard.getWidth());
-	textBoard = new BoardToTextConverter();	// fält?
+	JFrame frame = new JFrame("Tetris");
+	JTextArea textarea = new JTextArea(viewingBoard.getHeight(),viewingBoard.getWidth());
+	BoardToTextConverter textBoard = new BoardToTextConverter();
 	textarea.setText(textBoard.convertToText(viewingBoard));
 	frame.setLayout(new BorderLayout());
 	frame.add(textarea, BorderLayout.CENTER);
@@ -25,6 +21,4 @@ public class TetrisViewer
 	frame.pack();
 	frame.setVisible(true);
     }
-
-
 }
