@@ -26,8 +26,11 @@ public class Text extends AbstractShape
 	return "Text{" + "x=" + x + ", y=" + y + ", size=" + size + ", color=" + color + ", text='" + text + '\'' + '}';
     }
 
-    @Override public void draw() {
-	System.out.println("Ritar: " + this);
+    @Override public void draw(final Graphics g) {
+	// System.out.println("Ritar: " + this);
+    	g.setColor(color);
+	g.setFont(new Font("serif", Font.PLAIN, size));
+	g.drawString(text, x, y);
     }
 
     @Override public boolean equals(final Object o) {

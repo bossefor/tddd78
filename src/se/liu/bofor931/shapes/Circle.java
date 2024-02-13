@@ -1,6 +1,6 @@
 package se.liu.bofor931.shapes;
 
-import java.awt.Color;
+import java.awt.*;
 import java.util.Objects;
 
 public class Circle extends AbstractShape
@@ -23,8 +23,10 @@ public class Circle extends AbstractShape
 	return "Circle{" + "x=" + getX() + ", y=" + getY() + ", radius=" + radius + ", color=" + getColor() + '}';
     }
 
-    @Override public void draw() {
-	System.out.println("Ritar: " + this);
+    @Override public void draw(final Graphics g) {
+	// System.out.println("Ritar: " + this);
+    	g.setColor(color);
+	g.drawOval(x, y, radius*2, radius*2);
     }
 
     @Override public boolean equals(final Object o) {

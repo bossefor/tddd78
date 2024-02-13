@@ -1,6 +1,6 @@
 package se.liu.bofor931.shapes;
 
-import java.awt.Color;
+import java.awt.*;
 import java.util.Objects;
 
 public class Rectangle extends AbstractShape
@@ -26,8 +26,10 @@ public class Rectangle extends AbstractShape
 	return "Rectangle{" + "x=" + x + ", y=" + y + ", width=" + width + ", height=" + height + ", color=" + color + '}';
     }
 
-    @Override public void draw() {
-	System.out.println("Ritar: " + this);
+    @Override public void draw(final Graphics g) {
+	// System.out.println("Ritar: " + this);
+	g.setColor(color);
+	g.drawRect(x, y, width, height);
     }
 
     @Override public boolean equals(final Object o) {

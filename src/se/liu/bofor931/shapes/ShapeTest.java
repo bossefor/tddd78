@@ -17,8 +17,8 @@ public class ShapeTest
 	shapes.add(shape3);
 	shapes.add(shape4);
 	shapes.add(shape5);
-	for (Shape shape : shapes) {
+	/* for (Shape shape : shapes) {
 	    shape.draw();
-	}
+	} */
     }
 }
