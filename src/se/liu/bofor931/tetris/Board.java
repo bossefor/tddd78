@@ -51,7 +51,7 @@ public class Board
 	SquareType[] squareTypes = SquareType.values();
 	for (int i = 0; i < this.height; i++) {
 	    for (int j = 0; j < this.width; j++) {
-		squares[i][j] = squareTypes[(RND.nextInt(8))];
+		squares[i][j] = squareTypes[(RND.nextInt(squareTypes.length))];
 	    }
 	}
 	return squares;

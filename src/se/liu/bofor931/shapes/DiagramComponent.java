@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 public class DiagramComponent extends JComponent
 {
-    private ArrayList<Shape> shapes;
+    private ArrayList<Shape> shapes;	// Ange generell lista?
 
     public DiagramComponent() {
 	this.shapes = new ArrayList<>();
