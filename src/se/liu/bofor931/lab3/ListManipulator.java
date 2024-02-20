@@ -26,12 +26,12 @@ public class ListManipulator
 	return elements.iterator();
     }
 
-    public boolean add(final Person person) {        // Både add och egna push?
-	return elements.add(person);
+    public void add(final Person person) {
+	elements.add(person);
     }
 
-    public boolean remove(final Object o) {
-	return elements.remove(o);
+    public Person remove(final int index) {
+	return elements.remove(index);
     }
 
     public void clear() {
