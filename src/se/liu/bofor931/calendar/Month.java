@@ -8,7 +8,7 @@ public class Month
     private int number;
     private int days;
 
-    private static final Map<String, Integer> MONTH_NAME_TO_LENGTH = Map.ofEntries(
+    private final Map<String, Integer> MONTH_NAME_TO_LENGTH = Map.ofEntries(
 	Map.entry("january", 31),
 	Map.entry("february", 28),
 	Map.entry("mars", 31),
@@ -22,7 +22,7 @@ public class Month
 	Map.entry("november", 30),
 	Map.entry("december", 31)
     );
-    private static final Map<String, Integer> MONTH_NAME_TO_NUMBER = Map.ofEntries(
+    private final Map<String, Integer> MONTH_NAME_TO_NUMBER = Map.ofEntries(
 	Map.entry("january", 1),
 	Map.entry("february", 2),
 	Map.entry("mars", 3),
