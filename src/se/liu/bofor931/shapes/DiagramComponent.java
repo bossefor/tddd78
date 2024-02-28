@@ -2,13 +2,15 @@ package se.liu.bofor931.shapes;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.List;
 import java.util.ArrayList;
 
 public class DiagramComponent extends JComponent
 {
-    private ArrayList<Shape> shapes;	// Ange generell lista?
+    private List<Shape> shapes;
 
     public DiagramComponent() {
+	shapes = new ArrayList<>();
 	this.shapes = new ArrayList<>();
     }
 
