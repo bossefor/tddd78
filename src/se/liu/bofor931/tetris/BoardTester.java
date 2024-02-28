@@ -1,6 +1,7 @@
 package se.liu.bofor931.tetris;
 
 import javax.swing.*;
+import java.awt.event.ActionEvent;
 
 public class BoardTester
 {
@@ -20,7 +21,22 @@ public class BoardTester
     private static void testWindow() {
 	Board testBoard = new Board(7, 10);
 	TetrisViewer testViewer = new TetrisViewer(testBoard);
-	testViewer.show();
+	final Action updateBoard = new AbstractAction()
+	{
+	    @Override public void actionPerformed(final ActionEvent e) {
+		testBoard.randomSquareType();
+		testViewer.show();
+	    }
+	};
+	final Timer clockTimer = new Timer(1000, updateBoard);
+	clockTimer.setCoalesce(true);
+	clockTimer.start();
+	// clockTimer.stop();
+	try {
+	    Thread.sleep(Long.MAX_VALUE);
+	} catch (InterruptedException ex) {
+	    ex.printStackTrace();
+	}
     }
     public static void main(String[] args) {
 	String input = JOptionPane.showInputDialog("Välj test 1-3");

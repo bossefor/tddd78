@@ -84,7 +84,6 @@ public class Board
 	    }
 	}
     }
-    // Behövs denna längre?
     /* public static void main(String[] args) {
 	Board newBoard = new Board(5, 5);
     } */

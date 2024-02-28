@@ -5,15 +5,17 @@ import java.awt.*;
 
 public class TetrisViewer
 {
+    private JFrame frame = new JFrame("Tetris");
+    private BoardToTextConverter textBoard = new BoardToTextConverter();
     private Board viewingBoard;
+    private JTextArea textarea;
+
     public TetrisViewer(final Board viewingBoard) {
 	this.viewingBoard = viewingBoard;
+	textarea = new JTextArea(viewingBoard.getHeight(), viewingBoard.getWidth());
     }
 
     public void show() {
-	JFrame frame = new JFrame("Tetris");
-	JTextArea textarea = new JTextArea(viewingBoard.getHeight(),viewingBoard.getWidth());
-	BoardToTextConverter textBoard = new BoardToTextConverter();
 	textarea.setText(textBoard.convertToText(viewingBoard));
 	frame.setLayout(new BorderLayout());
 	frame.add(textarea, BorderLayout.CENTER);
