@@ -25,6 +25,7 @@ public class Board
 	TetrominoMaker testPoly = new TetrominoMaker();
 	falling = testPoly.getPoly(0);
 	fallingPos.setLocation(0, 0); // Blocken är omringade av empty-rutor *
+
     }
 
     public int getWidth() {

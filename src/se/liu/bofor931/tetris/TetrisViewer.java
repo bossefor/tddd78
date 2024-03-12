@@ -6,20 +6,17 @@ import java.awt.*;
 public class TetrisViewer
 {
     private JFrame frame = new JFrame("Tetris");
-    private BoardToTextConverter textBoard = new BoardToTextConverter();
     private Board viewingBoard;
-    private JTextArea textarea;
+    protected TetrisComponent tetrisComponent = new TetrisComponent(viewingBoard);
 
     public TetrisViewer(final Board viewingBoard) {
 	this.viewingBoard = viewingBoard;
-	textarea = new JTextArea(viewingBoard.getHeight(), viewingBoard.getWidth());
     }
 
     public void show() {
-	textarea.setText(textBoard.convertToText(viewingBoard));
+	frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 	frame.setLayout(new BorderLayout());
-	frame.add(textarea, BorderLayout.CENTER);
-	textarea.setFont(new Font("Monospaced", Font.PLAIN, 20));
+	frame.add(tetrisComponent, BorderLayout.CENTER);
 	frame.pack();
 	frame.setVisible(true);
     }

@@ -20,7 +20,7 @@ public class BoardTester
     }
     private static void testWindow() {
 	Board testBoard = new Board(7, 10);
-	TetrisViewer testViewer = new TetrisViewer(testBoard);
+	TetrisViewerOld testViewer = new TetrisViewerOld(testBoard);
 	final Action updateBoard = new AbstractAction()
 	{
 	    @Override public void actionPerformed(final ActionEvent e) {
@@ -38,8 +38,28 @@ public class BoardTester
 	    ex.printStackTrace();
 	}
     }
+    private static void testTetrisComponent() {
+	Board testBoard = new Board(7, 10);
+	TetrisViewer testViewer = new TetrisViewer(testBoard);
+	TetrisComponent testComponent = new TetrisComponent(testBoard);
+	final Action updateBoard = new AbstractAction(){
+	    public void actionPerformed(ActionEvent e) {
+		testBoard.randomSquareType();
+		//testComponent.repaint();
+		testViewer.show();
+	    }
+	};
+	final Timer clockTimer = new Timer(1000, updateBoard);
+	clockTimer.setCoalesce(true);
+	clockTimer.start();
+	/*try {
+	    Thread.sleep(Long.MAX_VALUE);
+	} catch (InterruptedException ex) {
+	    ex.printStackTrace();
+	}*/
+    }
     public static void main(String[] args) {
-	String input = JOptionPane.showInputDialog("Välj test 1-3");
+	String input = JOptionPane.showInputDialog("Välj test 1-4");
 	int choice = Integer.parseInt(input);
 	switch (choice) {
 	    case 1:
@@ -50,6 +70,9 @@ public class BoardTester
 		break;
 	    case 3:
 		testWindow();
+		break;
+	    case 4:
+		testTetrisComponent();
 		break;
 	    default:
 		System.out.println("Valet motsvarar inget test");
