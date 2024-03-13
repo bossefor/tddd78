@@ -1,6 +1,7 @@
 package se.liu.bofor931.tetris;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 
 public class BoardTester
@@ -42,11 +43,16 @@ public class BoardTester
 	Board testBoard = new Board(7, 10);
 	TetrisViewer testViewer = new TetrisViewer(testBoard);
 	TetrisComponent testComponent = new TetrisComponent(testBoard);
+	JFrame frame = new JFrame("Tetris");
+	frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+	// frame.setLayout(new BorderLayout());
+	frame.getContentPane().add(testComponent, BorderLayout.CENTER);
+	frame.pack();
+	frame.setVisible(true);
 	final Action updateBoard = new AbstractAction(){
 	    public void actionPerformed(ActionEvent e) {
 		testBoard.randomSquareType();
-		//testComponent.repaint();
-		testViewer.show();
+		testComponent.repaint();
 	    }
 	};
 	final Timer clockTimer = new Timer(1000, updateBoard);

@@ -7,13 +7,15 @@ public class TetrisViewer
 {
     private JFrame frame = new JFrame("Tetris");
     private Board viewingBoard;
-    protected TetrisComponent tetrisComponent = new TetrisComponent(viewingBoard);
+    private TetrisComponent tetrisComponent;
 
-    public TetrisViewer(final Board viewingBoard) {
+    public TetrisViewer(Board viewingBoard) {
 	this.viewingBoard = viewingBoard;
+	tetrisComponent = new TetrisComponent(viewingBoard);
     }
 
     public void show() {
+	// TetrisComponent tetrisComponent = new TetrisComponent(viewingBoard);
 	frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 	frame.setLayout(new BorderLayout());
 	frame.add(tetrisComponent, BorderLayout.CENTER);

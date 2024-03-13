@@ -15,13 +15,14 @@ public class TetrisComponent extends JComponent
 
     @Override public Dimension getPreferredSize() {
 	super.getPreferredSize(); // ??
-	return new Dimension(300, 400);
+	Dimension dimension = new Dimension(300, 400);
+	return dimension;
     }
 
     // En enummappning av alla SquareTypes färger
     private static EnumMap<SquareType, Color> createColorMap() {
 	EnumMap<SquareType, Color> squareColors = new EnumMap<>(SquareType.class);
-	squareColors.put(SquareType.EMPTY, Color.WHITE);
+	squareColors.put(SquareType.EMPTY, Color.BLACK);
 	squareColors.put(SquareType.I, Color.CYAN);
 	squareColors.put(SquareType.O, Color.YELLOW);
 	squareColors.put(SquareType.T, Color.MAGENTA);
