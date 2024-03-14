@@ -4,7 +4,7 @@ import javax.swing.*;
 import java.util.EnumMap;
 import java.awt.*;
 
-public class TetrisComponent extends JComponent
+public class TetrisComponent extends JComponent implements BoardListener
 {
     private Board board;
     private final static EnumMap<SquareType, Color> SQUARE_COLORS = createColorMap();
@@ -53,4 +53,7 @@ public class TetrisComponent extends JComponent
 	}
     }
 
+    @Override public void boardChanged() {
+	repaint();
+    }
 }

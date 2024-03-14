@@ -1,6 +1,8 @@
 package se.liu.bofor931.tetris;
 
 import java.awt.*;
+import java.util.List;
+import java.util.ArrayList;
 import java.util.Random;
 
 public class Board
@@ -11,6 +13,7 @@ public class Board
     private final static Random RND = new Random();
     private Poly falling;
     private Point fallingPos = new Point(); // (0, 0) om inget värde anges
+    private List<BoardListener> boardListeners = new ArrayList<>();
 
     // Skapar ett nytt board
     public Board(final int width, final int height) {
@@ -55,6 +58,7 @@ public class Board
 		squares[i][j] = squareTypes[(RND.nextInt(squareTypes.length))];
 	    }
 	}
+	notifyListeners();
 	return squares;
     }
 
@@ -85,7 +89,13 @@ public class Board
 	    }
 	}
     }
-    /* public static void main(String[] args) {
-	Board newBoard = new Board(5, 5);
-    } */
+    public void addBoardListener(BoardListener bl) {
+	boardListeners.add(bl);
+    }
+
+    private void notifyListeners() {
+	for (BoardListener bl : boardListeners) {
+	    bl.boardChanged();
+	}
+    }
 }
