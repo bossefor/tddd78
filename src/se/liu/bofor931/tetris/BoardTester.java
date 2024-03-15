@@ -53,7 +53,7 @@ public class BoardTester
 
 	final Action updateBoard = new AbstractAction(){
 	    public void actionPerformed(ActionEvent e) {
-		testBoard.randomSquareType();
+		testBoard.tick();
 	    }
 	};
 	final Timer clockTimer = new Timer(1000, updateBoard);

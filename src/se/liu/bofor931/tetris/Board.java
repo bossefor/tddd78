@@ -11,6 +11,7 @@ public class Board
     private int height;
     private int width;
     private final static Random RND = new Random();
+    private final static SquareType[] squareTypes = SquareType.values();
     private Poly falling;
     private Point fallingPos = new Point(); // (0, 0) om inget värde anges
     private List<BoardListener> boardListeners = new ArrayList<>();
@@ -28,7 +29,6 @@ public class Board
 	/* TetrominoMaker testPoly = new TetrominoMaker();
 	falling = testPoly.getPoly(0);
 	fallingPos.setLocation(0, 0); // Blocken är omringade av empty-rutor */
-
     }
 
     public int getWidth() {
@@ -39,6 +39,7 @@ public class Board
 	return height;
     }
 
+    // Returnerar falling-blocket
     public Poly getFalling() {
 	return falling;
     }
@@ -47,12 +48,13 @@ public class Board
 	return fallingPos;
     }
 
+    // Returnerar SquareType på angivna koordinater
     public SquareType getSquareType(int x, int y) {
 	return squares[y][x];
     }
 
+    // Slumpar om board
     public SquareType[][] randomSquareType() {
-	SquareType[] squareTypes = SquareType.values();
 	for (int i = 0; i < this.height; i++) {
 	    for (int j = 0; j < this.width; j++) {
 		squares[i][j] = squareTypes[(RND.nextInt(squareTypes.length))];
@@ -62,6 +64,7 @@ public class Board
 	return squares;
     }
 
+    // Returnerar SquareType som är synlig på angiven koordinat
     public SquareType getVisibleSquareAt(int x, int y) {
 	falling = getFalling();
 	if (falling == null) {
@@ -97,5 +100,31 @@ public class Board
 	for (BoardListener bl : boardListeners) {
 	    bl.boardChanged();
 	}
+    }
+
+    // Anropas varje tick av spelet. Driver spelet.
+    public void tick() {
+	if (falling == null) {
+	    setFalling();
+	    notifyListeners();
+	}
+	else {
+	    moveFalling();
+	    notifyListeners();
+	}
+    }
+
+    // Skapar en falling poly och sätter dess startposition (högst upp i mitten)
+    private void setFalling() {
+	TetrominoMaker tetrominoMaker = new TetrominoMaker();
+	falling = tetrominoMaker.getPoly(RND.nextInt(squareTypes.length));
+	fallingPos.setLocation(2,0);
+    }
+
+    // Flyttar falling polyn ett steg ned
+    private void moveFalling() {
+	int fallingPosX = (int) fallingPos.getX();
+	int fallingPosY = (int) fallingPos.getY();
+	fallingPos.move(fallingPosX, fallingPosY + 1);
     }
 }

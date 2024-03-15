@@ -7,6 +7,7 @@ public class TetrominoMaker
 	return squareTypes.length;
     }
 
+    // Skapar ett block (Poly)
     public Poly getPoly(int n) {
 	SquareType[][] block;
 	switch (n) {
