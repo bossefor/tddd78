@@ -32,6 +32,8 @@ public class BoardToTextConverter
 		    case SquareType.L:
 			builder.append("=");
 			break;
+		    case SquareType.OUTSIDE:
+			builder.append("_");
 		}
 	    }
 	}

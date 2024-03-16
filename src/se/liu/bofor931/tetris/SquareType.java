@@ -1,10 +1,8 @@
 package se.liu.bofor931.tetris;
 
-import java.util.Random;
-
 public enum SquareType
 {
-    EMPTY, I, O, T, S, Z, J, L
+    EMPTY, I, O, T, S, Z, J, L, OUTSIDE
 
     /*public static void main(String[] args) {
 	SquareType[] squareTypes = SquareType.values();

@@ -46,9 +46,9 @@ public class TetrisComponent extends JComponent implements BoardListener
 		SquareType square = board.getVisibleSquareAt(j, i);
 		Color color = SQUARE_COLORS.get(square);
 		g2d.setColor(color);
-		g2d.fillRect(j*squareWidth, i*squareHeight, squareWidth, squareHeight);
-		g2d.setColor(Color.BLACK);
-		g2d.drawRect(j*squareWidth, i*squareHeight, squareWidth, squareHeight);
+		g2d.fillRect(j * squareWidth, i * squareHeight, squareWidth, squareHeight);
+		g2d.setColor(Color.WHITE);
+		g2d.drawRect(j * squareWidth, i * squareHeight, squareWidth, squareHeight);
 	    }
 	}
     }

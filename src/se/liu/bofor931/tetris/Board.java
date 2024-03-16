@@ -1,8 +1,8 @@
 package se.liu.bofor931.tetris;
 
 import java.awt.*;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 public class Board
@@ -10,25 +10,29 @@ public class Board
     private SquareType[][] squares;
     private int height;
     private int width;
+    private static int MARGIN = 2;
+    private static int DOUBLE_MARGIN = 2 * MARGIN;
     private final static Random RND = new Random();
     private final static SquareType[] squareTypes = SquareType.values();
     private Poly falling;
     private Point fallingPos = new Point(); // (0, 0) om inget värde anges
     private List<BoardListener> boardListeners = new ArrayList<>();
+    private boolean gameOver = false;
 
     // Skapar ett nytt board
     public Board(final int width, final int height) {
 	this.width = width;
 	this.height = height;
-	squares = new SquareType[height][width];
-	for (int i = 0; i < height; i++) {
-	    for (int j = 0; j < width; j++) {
-		squares[i][j] = SquareType.EMPTY;
+	squares = new SquareType[height + DOUBLE_MARGIN][width + DOUBLE_MARGIN];
+	for (int i = 0; i < height + DOUBLE_MARGIN; i++) {
+	    for (int j = 0; j < width + DOUBLE_MARGIN; j++) {
+		if ((i < MARGIN || i >= height + MARGIN) || (j < MARGIN || j >= width + MARGIN)) {
+		    squares[i][j] = SquareType.OUTSIDE;
+		} else {
+		    squares[i][j] = SquareType.EMPTY;
+		}
 	    }
 	}
-	/* TetrominoMaker testPoly = new TetrominoMaker();
-	falling = testPoly.getPoly(0);
-	fallingPos.setLocation(0, 0); // Blocken är omringade av empty-rutor */
     }
 
     public int getWidth() {
@@ -50,10 +54,10 @@ public class Board
 
     // Returnerar SquareType på angivna koordinater
     public SquareType getSquareType(int x, int y) {
-	return squares[y][x];
+	return squares[y + MARGIN][x + MARGIN];
     }
 
-    // Slumpar om board
+    // Slumpar om board, inte uppdaterad
     public SquareType[][] randomSquareType() {
 	for (int i = 0; i < this.height; i++) {
 	    for (int j = 0; j < this.width; j++) {
@@ -66,11 +70,10 @@ public class Board
 
     // Returnerar SquareType som är synlig på angiven koordinat
     public SquareType getVisibleSquareAt(int x, int y) {
-	falling = getFalling();
+	falling = getFalling();        // Behövs denna? Falling är redan ett fält
 	if (falling == null) {
 	    return getSquareType(x, y);
-	}
-	else {
+	} else {
 	    int fallingX1 = fallingPos.x;
 	    int fallingY1 = fallingPos.y;
 	    int fallingX2 = fallingX1 + falling.getLength() - 1;
@@ -81,8 +84,7 @@ public class Board
 		final SquareType fallingType = falling.getPolySquareType((x - fallingX1), (y - fallingY1));
 		if (fallingType == SquareType.EMPTY) {
 		    return getSquareType(x, y);
-		}
-		else {
+		} else {
 		    return fallingType;
 		}
 	    }
@@ -105,12 +107,24 @@ public class Board
 
     // Anropas varje tick av spelet. Driver spelet.
     public void tick() {
+	if (gameOver) {
+	    return;
+	}
 	if (falling == null) {
 	    setFalling();
-	    notifyListeners();
-	}
-	else {
+	    if (hasCollision()) {
+		gameOver = true;
+		System.out.println("Game Over");
+		return;
+	    }
+	    notifyListeners();	// Här eller i metoden?
+	} else {
 	    moveFalling();
+	    if (hasCollision()) {
+		fallingPos.move(fallingPos.x, fallingPos.y - 1);
+		addToBoard();
+		falling = null;
+	    }
 	    notifyListeners();
 	}
     }
@@ -118,30 +132,59 @@ public class Board
     // Skapar en falling poly och sätter dess startposition (högst upp i mitten)
     private void setFalling() {
 	TetrominoMaker tetrominoMaker = new TetrominoMaker();
-	falling = tetrominoMaker.getPoly(RND.nextInt(squareTypes.length));
-	fallingPos.setLocation(2,0);
+	falling = tetrominoMaker.getPoly(RND.nextInt(squareTypes.length - 2));
+	fallingPos.setLocation(3, 0);
     }
 
     // Flyttar falling polyn ett steg ned
     private void moveFalling() {
-	int fallingPosX = (int) fallingPos.getX();
-	int fallingPosY = (int) fallingPos.getY();
-	fallingPos.move(fallingPosX, fallingPosY + 1);
+	fallingPos.move(fallingPos.x, fallingPos.y + 1);
     }
 
     // Flyttar falling ett steg åt vänster/höger
     public void move(Direction direction) {
 	if (direction == Direction.LEFT) {
-	    int fallingPosX = (int) fallingPos.getX();
-	    int fallingPosY = (int) fallingPos.getY();
-	    fallingPos.move(fallingPosX - 1, fallingPosY);
+	    fallingPos.move(fallingPos.x - 1, fallingPos.y);
+	    if (hasCollision()) {	// Om det är kollision flyttas blocket tillbaka
+		fallingPos.move(fallingPos.x + 1, fallingPos.y);
+	    }
+	    notifyListeners();
+	} else if (direction == Direction.RIGHT) {
+	    fallingPos.move(fallingPos.x + 1, fallingPos.y);
+	    if (hasCollision()) {
+		fallingPos.move(fallingPos.x - 1, fallingPos.y);
+	    }
 	    notifyListeners();
 	}
-	else if (direction == Direction.RIGHT) {
-	    int fallingPosX = (int) fallingPos.getX();
-	    int fallingPosY = (int) fallingPos.getY();
-	    fallingPos.move(fallingPosX + 1, fallingPosY);
-	    notifyListeners();
+    }
+
+    // Returnerar true om en icke-tom ruta i falling överlappar med en icke-tom ruta i brädet
+    private boolean hasCollision() {
+	if (falling == null) {
+	    return false;
+	}
+	int fallingLength = falling.getLength();
+	for (int i = 0; i < fallingLength; i++) {
+	    for (int j = 0; j < fallingLength; j++) {
+		if (falling.getPolySquareType(j, i) != SquareType.EMPTY &&	// i och j omvända, ändra
+		    getSquareType(j + fallingPos.x, i + fallingPos.y) != SquareType.EMPTY) {
+		    return true; // Kollision hittad, returnera true
+		}
+	    }
+	}
+	return false; // Om ingen kollision hittas
+    }
+
+    // Lägger till falling till brädet
+    private void addToBoard() {
+	int fallingLength = falling.getLength();
+	for (int i = 0; i < fallingLength; i++) {
+	    for (int j = 0; j < fallingLength; j++) {
+		SquareType fallingSquare = falling.getPolySquareType(j, i);
+		if (fallingSquare != SquareType.EMPTY) {
+		    squares[i + fallingPos.y + MARGIN][j + fallingPos.x + MARGIN] = fallingSquare;
+		}
+	    }
 	}
     }
 }
