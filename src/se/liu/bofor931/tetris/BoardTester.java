@@ -46,16 +46,43 @@ public class BoardTester
 	testBoard.addBoardListener(testComponent);
 
 	JFrame frame = new JFrame("Tetris");
+	JComponent pane = frame.getRootPane();	// TetrisComponent?
 	frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 	frame.getContentPane().add(testComponent, BorderLayout.CENTER);
 	frame.pack();
 	frame.setVisible(true);
+
+	class MoveAction extends AbstractAction {
+	    private final Direction moveCode;
+	    private MoveAction(int moveCode) {
+		if (moveCode == -1) {
+		    this.moveCode = Direction.LEFT;
+		} else if (moveCode == 1) {
+		    this.moveCode = Direction.RIGHT;
+		} else {
+		    throw new IllegalArgumentException("Invalid moveCode: " + moveCode);
+		}
+	    }
+	    @Override
+	    public void actionPerformed(final ActionEvent e) {
+		testBoard.move(moveCode); // Anropa en metod för att flytta
+	    }
+	}
+
+	final InputMap in = pane.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+	in.put(KeyStroke.getKeyStroke("LEFT"), "moveLeft");
+	in.put(KeyStroke.getKeyStroke("RIGHT"), "moveRight");
+
+	final ActionMap act = pane.getActionMap();
+	act.put("moveLeft", new MoveAction(-1)); // Rörelse i vänster riktning
+	act.put("moveRight", new MoveAction(1)); // Rörelse i höger riktning
 
 	final Action updateBoard = new AbstractAction(){
 	    public void actionPerformed(ActionEvent e) {
 		testBoard.tick();
 	    }
 	};
+
 	final Timer clockTimer = new Timer(1000, updateBoard);
 	clockTimer.setCoalesce(true);
 	clockTimer.start();
@@ -65,6 +92,7 @@ public class BoardTester
 	    ex.printStackTrace();
 	}*/
     }
+
     public static void main(String[] args) {
 	String input = JOptionPane.showInputDialog("Välj test 1-4");
 	int choice = Integer.parseInt(input);

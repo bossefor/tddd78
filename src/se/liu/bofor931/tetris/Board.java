@@ -92,6 +92,7 @@ public class Board
 	    }
 	}
     }
+
     public void addBoardListener(BoardListener bl) {
 	boardListeners.add(bl);
     }
@@ -126,5 +127,21 @@ public class Board
 	int fallingPosX = (int) fallingPos.getX();
 	int fallingPosY = (int) fallingPos.getY();
 	fallingPos.move(fallingPosX, fallingPosY + 1);
+    }
+
+    // Flyttar falling ett steg åt vänster/höger
+    public void move(Direction direction) {
+	if (direction == Direction.LEFT) {
+	    int fallingPosX = (int) fallingPos.getX();
+	    int fallingPosY = (int) fallingPos.getY();
+	    fallingPos.move(fallingPosX - 1, fallingPosY);
+	    notifyListeners();
+	}
+	else if (direction == Direction.RIGHT) {
+	    int fallingPosX = (int) fallingPos.getX();
+	    int fallingPosY = (int) fallingPos.getY();
+	    fallingPos.move(fallingPosX + 1, fallingPosY);
+	    notifyListeners();
+	}
     }
 }
