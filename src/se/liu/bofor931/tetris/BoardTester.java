@@ -63,19 +63,38 @@ public class BoardTester
 		    throw new IllegalArgumentException("Invalid moveCode: " + moveCode);
 		}
 	    }
-	    @Override
-	    public void actionPerformed(final ActionEvent e) {
-		testBoard.move(moveCode); // Anropa en metod för att flytta
+	    @Override public void actionPerformed(final ActionEvent e) {
+		testBoard.move(moveCode); // Anropa metod för att flytta
+	    }
+	}
+
+	class RotateAction extends AbstractAction {
+	    private final Direction moveCode;
+	    private RotateAction(int moveCode) {
+		if (moveCode == -1) {
+		    this.moveCode = Direction.LEFT;
+		} else if (moveCode == 1) {
+		    this.moveCode = Direction.RIGHT;
+		} else {
+		    throw new IllegalArgumentException("Invalid moveCode: " + moveCode);
+		}
+	    }
+	    @Override public void actionPerformed(final ActionEvent e) {
+		testBoard.rotate(moveCode);	// Anropa metod för att rotera
 	    }
 	}
 
 	final InputMap in = pane.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
 	in.put(KeyStroke.getKeyStroke("LEFT"), "moveLeft");
 	in.put(KeyStroke.getKeyStroke("RIGHT"), "moveRight");
+	in.put(KeyStroke.getKeyStroke("DOWN"), "rotateLeft");
+	in.put(KeyStroke.getKeyStroke("UP"), "rotateRight");
 
 	final ActionMap act = pane.getActionMap();
 	act.put("moveLeft", new MoveAction(-1)); // Rörelse i vänster riktning
 	act.put("moveRight", new MoveAction(1)); // Rörelse i höger riktning
+	act.put("rotateLeft", new RotateAction(-1)); // Rotation vänster
+	act.put("rotateRight", new RotateAction(1)); // Rotation höger
 
 	final Action updateBoard = new AbstractAction(){
 	    public void actionPerformed(ActionEvent e) {
@@ -86,11 +105,6 @@ public class BoardTester
 	final Timer clockTimer = new Timer(1000, updateBoard);
 	clockTimer.setCoalesce(true);
 	clockTimer.start();
-	/*try {
-	    Thread.sleep(Long.MAX_VALUE);
-	} catch (InterruptedException ex) {
-	    ex.printStackTrace();
-	}*/
     }
 
     public static void main(String[] args) {

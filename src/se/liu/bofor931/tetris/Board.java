@@ -187,4 +187,24 @@ public class Board
 	    }
 	}
     }
+
+    // Roterar falling åt angiven riktning
+    public void rotate(Direction dir) {
+	if (falling == null) {
+	    return;
+	}
+
+	Poly oldFalling = new Poly(falling);
+
+	if (dir == Direction.RIGHT) {
+	    falling = falling.rotate(true);
+
+	} else {
+	    falling = falling.rotate(false);
+	}
+	if (hasCollision()) {
+	    falling = oldFalling;
+	}
+	notifyListeners();
+    }
 }
