@@ -40,7 +40,7 @@ public class BoardTester
 	}
     }
     private static void testTetrisComponent() {
-	Board testBoard = new Board(8, 10);
+	Board testBoard = new Board(8, 6);
 	TetrisViewer testViewer = new TetrisViewer(testBoard);
 	TetrisComponent testComponent = new TetrisComponent(testBoard);
 	testBoard.addBoardListener(testComponent);

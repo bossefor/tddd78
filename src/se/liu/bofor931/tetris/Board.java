@@ -133,8 +133,8 @@ public class Board
     // Skapar en falling poly och sätter dess startposition (högst upp i mitten)
     private void setFalling() {
 	TetrominoMaker tetrominoMaker = new TetrominoMaker();
-	falling = tetrominoMaker.getPoly(RND.nextInt(squareTypes.length - 2));
-	// falling = tetrominoMaker.getPoly(3);
+	// falling = tetrominoMaker.getPoly(RND.nextInt(squareTypes.length - 2));
+	falling = tetrominoMaker.getPoly(3);
 	fallingPos.setLocation(3, 0);
     }
 
@@ -215,16 +215,11 @@ public class Board
 	List<Integer> fullRows = new ArrayList<>();
 	for (int i = height + MARGIN - 1; i >= MARGIN; i--) {
 	    if (rowIsFull(i)) {
-		fullRows.add(i);
+		// fullRows.add(i);
+		removeRow(i);
+		moveRowsDown(i);
+		i++;
 	    }
-	}
-	// Ta bort alla fulla rader
-	for (int row : fullRows) {
-	    removeRow(row);
-	}
-	// Flytta ner ovanstående rader
-	for (int row : fullRows) {
-	    moveRowsDown(row);
 	}
     }
 
