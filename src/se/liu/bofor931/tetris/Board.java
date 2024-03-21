@@ -133,8 +133,8 @@ public class Board
     // Skapar en falling poly och sätter dess startposition (högst upp i mitten)
     private void setFalling() {
 	TetrominoMaker tetrominoMaker = new TetrominoMaker();
-	// falling = tetrominoMaker.getPoly(RND.nextInt(squareTypes.length - 2));
-	falling = tetrominoMaker.getPoly(3);
+	falling = tetrominoMaker.getPoly(RND.nextInt(squareTypes.length - 2)); // FÄLT
+	// falling = tetrominoMaker.getPoly(3);
 	fallingPos.setLocation(3, 0);
     }
 
