@@ -57,7 +57,7 @@ public class Board
 	return squares[y + MARGIN][x + MARGIN];
     }
 
-    // Slumpar om board, inte uppdaterad
+    // Slumpar om board
     public SquareType[][] randomSquareType() {
 	for (int i = 0; i < this.height; i++) {
 	    for (int j = 0; j < this.width; j++) {
@@ -117,7 +117,7 @@ public class Board
 		System.out.println("Game Over");
 		return;
 	    }
-	    notifyListeners();	// Här eller i metoden?
+	    notifyListeners();
 	} else {
 	    moveFalling();
 	    if (hasCollision()) {
@@ -147,8 +147,8 @@ public class Board
     public void move(Direction direction) {
 	if (direction == Direction.LEFT) {
 	    fallingPos.move(fallingPos.x - 1, fallingPos.y);
-	    if (hasCollision()) {	// Om det är kollision flyttas blocket tillbaka
-		fallingPos.move(fallingPos.x + 1, fallingPos.y);
+	    if (hasCollision()) {
+		fallingPos.move(fallingPos.x + 1, fallingPos.y); // Om det är kollision flyttas blocket tillbaka
 	    }
 	    notifyListeners();
 	} else if (direction == Direction.RIGHT) {
@@ -168,7 +168,7 @@ public class Board
 	int fallingLength = falling.getLength();
 	for (int i = 0; i < fallingLength; i++) {
 	    for (int j = 0; j < fallingLength; j++) {
-		if (falling.getPolySquareType(j, i) != SquareType.EMPTY &&	// i och j omvända, ändra
+		if (falling.getPolySquareType(j, i) != SquareType.EMPTY &&
 		    getSquareType(j + fallingPos.x, i + fallingPos.y) != SquareType.EMPTY) {
 		    return true; // Kollision hittad, returnera true
 		}
@@ -212,10 +212,8 @@ public class Board
 
     // Kontrollerar om det finns fulla rader, tar bort dem och flyttar ner ovanstående rader
     public void removeFullRows() {
-	List<Integer> fullRows = new ArrayList<>();
 	for (int i = height + MARGIN - 1; i >= MARGIN; i--) {
 	    if (rowIsFull(i)) {
-		// fullRows.add(i);
 		removeRow(i);
 		moveRowsDown(i);
 		i++;
