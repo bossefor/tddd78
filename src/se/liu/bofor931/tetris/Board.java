@@ -124,6 +124,7 @@ public class Board
 		fallingPos.move(fallingPos.x, fallingPos.y - 1);
 		addToBoard();
 		falling = null;
+		removeFullRows();
 	    }
 	    notifyListeners();
 	}
@@ -133,6 +134,7 @@ public class Board
     private void setFalling() {
 	TetrominoMaker tetrominoMaker = new TetrominoMaker();
 	falling = tetrominoMaker.getPoly(RND.nextInt(squareTypes.length - 2));
+	// falling = tetrominoMaker.getPoly(3);
 	fallingPos.setLocation(3, 0);
     }
 
@@ -206,5 +208,49 @@ public class Board
 	    falling = oldFalling;
 	}
 	notifyListeners();
+    }
+
+    // Kontrollerar om det finns fulla rader, tar bort dem och flyttar ner ovanstående rader
+    public void removeFullRows() {
+	List<Integer> fullRows = new ArrayList<>();
+	for (int i = height + MARGIN - 1; i >= MARGIN; i--) {
+	    if (rowIsFull(i)) {
+		fullRows.add(i);
+	    }
+	}
+	// Ta bort alla fulla rader
+	for (int row : fullRows) {
+	    removeRow(row);
+	}
+	// Flytta ner ovanstående rader
+	for (int row : fullRows) {
+	    moveRowsDown(row);
+	}
+    }
+
+    // Returnerar false om en rad innehåller EMPTY, true om raden är full
+    private boolean rowIsFull(int row) {
+	for (int j = MARGIN; j < width + MARGIN; j++) {
+	    if (squares[row][j] == SquareType.EMPTY) {
+		return false;
+	    }
+	}
+	return true;
+    }
+
+    // Tar bort angiven rad
+    private void removeRow(int row) {
+	for (int j = MARGIN; j < width + MARGIN; j++) {
+	    squares[row][j] = SquareType.EMPTY;
+	}
+    }
+
+    // Flyttar ner raderna ovanför angiven rad
+    private void moveRowsDown(int startingRow) {
+	for (int i = startingRow - 1; i >= MARGIN; i--) {
+	    for (int j = MARGIN; j < width + MARGIN; j++) {
+		squares[i + 1][j] = squares[i][j];
+	    }
+	}
     }
 }
