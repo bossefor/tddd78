@@ -13,7 +13,7 @@ public class Board
     private final static int MARGIN = 2;
     private final static int DOUBLE_MARGIN = 2 * MARGIN;
     private int halfBoard;
-    private final static int NON_BLOCK_BLOCKTYPES = 2;
+    private final static int NON_BLOCK_TYPES = 2;
     private final static Random RND = new Random();
     private TetrominoMaker tetrominoMaker = new TetrominoMaker();
     private Poly falling;	// null när inget block faller
@@ -140,7 +140,7 @@ public class Board
 
     // Skapar en falling poly och sätter dess startposition (högst upp i mitten)
     private void setFalling() {
-	falling = tetrominoMaker.getPoly(RND.nextInt(SquareType.values().length - NON_BLOCK_BLOCKTYPES));
+	falling = tetrominoMaker.getPoly(RND.nextInt(SquareType.values().length - NON_BLOCK_TYPES));
 	fallingPos.setLocation(halfBoard, 0);
     }
 
