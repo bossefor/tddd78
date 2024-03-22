@@ -6,11 +6,14 @@ import java.awt.event.ActionEvent;
 
 public class BoardTester
 {
+    // Testar BoardToTextConverter
     private static void test() {
 	Board testBoard = new Board(7, 10);
 	BoardToTextConverter boardVisual = new BoardToTextConverter();
 	System.out.println(boardVisual.convertToText(testBoard));
     }
+
+    // Testar att generera slumpmässiga spelbräden
     private static void testRandom() {
 	Board testBoard = new Board(7, 10);
 	BoardToTextConverter boardVisual = new BoardToTextConverter();
@@ -19,6 +22,8 @@ public class BoardTester
 	    System.out.println(boardVisual.convertToText(testBoard));
 	}
     }
+
+    // Testar att köra spelet i ett fönster
     private static void testWindow() {
 	Board testBoard = new Board(7, 10);
 	TetrisViewerOld testViewer = new TetrisViewerOld(testBoard);
@@ -39,6 +44,8 @@ public class BoardTester
 	    ex.printStackTrace();
 	}
     }
+
+    // Testar slutgiltiga spelet
     private static void testTetrisComponent() {
 	Board testBoard = new Board(8, 10);
 	TetrisViewer testViewer = new TetrisViewer(testBoard);
@@ -46,12 +53,13 @@ public class BoardTester
 	testBoard.addBoardListener(testComponent);
 
 	JFrame frame = new JFrame("Tetris");
-	JComponent pane = frame.getRootPane();	// TetrisComponent?
+	JComponent pane = frame.getRootPane();
 	frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 	frame.getContentPane().add(testComponent, BorderLayout.CENTER);
 	frame.pack();
 	frame.setVisible(true);
 
+	// Klass som hanterar flyttning av block
 	class MoveAction extends AbstractAction {
 	    private final Direction moveCode;
 	    private MoveAction(int moveCode) {
@@ -68,6 +76,7 @@ public class BoardTester
 	    }
 	}
 
+	// Klass som hanterar rotering av block
 	class RotateAction extends AbstractAction {
 	    private final Direction moveCode;
 	    private RotateAction(int moveCode) {

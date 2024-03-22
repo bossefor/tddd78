@@ -15,6 +15,7 @@ public class TetrisViewerOld
 	textarea = new JTextArea(viewingBoard.getHeight(), viewingBoard.getWidth());
     }
 
+    // Skapar ett fönster och ritar upp en textarea som motsvarar spelplanen
     public void show() {
 	textarea.setText(textBoard.convertToText(viewingBoard));
 	frame.setLayout(new BorderLayout());

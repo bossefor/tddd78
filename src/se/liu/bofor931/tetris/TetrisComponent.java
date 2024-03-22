@@ -7,14 +7,15 @@ import java.awt.*;
 public class TetrisComponent extends JComponent implements BoardListener
 {
     private Board board;
-    private final static EnumMap<SquareType, Color> SQUARE_COLORS = createColorMap();
+    private static final EnumMap<SquareType, Color> SQUARE_COLORS = createColorMap();
 
     public TetrisComponent(final Board board) {
 	this.board = board;
     }
 
+    // Anger fönstrets önskade storlek
     @Override public Dimension getPreferredSize() {
-	super.getPreferredSize(); // ??
+	super.getPreferredSize();
 	Dimension dimension = new Dimension(300, 400);
 	return dimension;
     }
@@ -33,6 +34,7 @@ public class TetrisComponent extends JComponent implements BoardListener
 	return squareColors;
     }
 
+    // Målar komponenten i fönstret
     @Override protected void paintComponent(final Graphics g) {
 	super.paintComponent(g);
 	final Graphics2D g2d = (Graphics2D) g;
@@ -53,6 +55,7 @@ public class TetrisComponent extends JComponent implements BoardListener
 	}
     }
 
+    // Uppdaterar komponenten
     @Override public void boardChanged() {
 	repaint();
     }

@@ -2,6 +2,7 @@ package se.liu.bofor931.tetris;
 
 public class BoardToTextConverter
 {
+    // Omvandlar ett board till en sträng
     public String convertToText(Board board) {
 	StringBuilder builder = new StringBuilder();
 	for (int i = 0; i < board.getHeight(); i++) {

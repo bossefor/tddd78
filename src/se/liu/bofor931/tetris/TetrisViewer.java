@@ -14,8 +14,8 @@ public class TetrisViewer
 	tetrisComponent = new TetrisComponent(viewingBoard);
     }
 
+    // Skapar ett fönster och låter tetrisComponent rita upp sig
     public void show() {
-	// TetrisComponent tetrisComponent = new TetrisComponent(viewingBoard);
 	frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 	frame.setLayout(new BorderLayout());
 	frame.add(tetrisComponent, BorderLayout.CENTER);

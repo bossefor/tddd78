@@ -2,8 +2,8 @@ package se.liu.bofor931.tetris;
 
 public class Poly
 {
-    private SquareType[][] squares;
-    private int length;
+    private SquareType[][] squares; // En poly är en tvådimensionell array
+    private int length; // Alla polys är kvadrater
 
     public Poly(final SquareType[][] block) {
         this.squares = block;
@@ -20,6 +20,7 @@ public class Poly
         return length;
     }
 
+    // Hämtar polyns squaretype på angivna koordinater
     public SquareType getPolySquareType(int x, int y) {
         return squares[y][x];
     }

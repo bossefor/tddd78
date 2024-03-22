@@ -10,11 +10,12 @@ public class Board
     private SquareType[][] squares;
     private int height;
     private int width;
-    private static int MARGIN = 2;
-    private static int DOUBLE_MARGIN = 2 * MARGIN;
+    private final static int MARGIN = 2;
+    private final static int DOUBLE_MARGIN = 2 * MARGIN;
     private final static Random RND = new Random();
-    private final static SquareType[] squareTypes = SquareType.values();
-    private Poly falling;
+    private final static SquareType[] SQUARETYPES = SquareType.values();
+    private TetrominoMaker tetrominoMaker = new TetrominoMaker();
+    private Poly falling;	// null när inget block faller
     private Point fallingPos = new Point(); // (0, 0) om inget värde anges
     private List<BoardListener> boardListeners = new ArrayList<>();
     private boolean gameOver = false;
@@ -23,8 +24,8 @@ public class Board
     public Board(final int width, final int height) {
 	this.width = width;
 	this.height = height;
-	squares = new SquareType[height + DOUBLE_MARGIN][width + DOUBLE_MARGIN];
-	for (int i = 0; i < height + DOUBLE_MARGIN; i++) {
+	squares = new SquareType[height + DOUBLE_MARGIN][width + DOUBLE_MARGIN];	// Marginal används så height och width bara hänvisar till spelplan
+	for (int i = 0; i < height + DOUBLE_MARGIN; i++) {	// Fyller marginalen med OUTSIDE och spelplanen med EMPTY
 	    for (int j = 0; j < width + DOUBLE_MARGIN; j++) {
 		if ((i < MARGIN || i >= height + MARGIN) || (j < MARGIN || j >= width + MARGIN)) {
 		    squares[i][j] = SquareType.OUTSIDE;
@@ -35,6 +36,7 @@ public class Board
 	}
     }
 
+    // Getters
     public int getWidth() {
 	return width;
     }
@@ -54,14 +56,14 @@ public class Board
 
     // Returnerar SquareType på angivna koordinater
     public SquareType getSquareType(int x, int y) {
-	return squares[y + MARGIN][x + MARGIN];
+	return squares[y + MARGIN][x + MARGIN];	// Räknar bort marginalen
     }
 
     // Slumpar om board
     public SquareType[][] randomSquareType() {
 	for (int i = 0; i < this.height; i++) {
 	    for (int j = 0; j < this.width; j++) {
-		squares[i][j] = squareTypes[(RND.nextInt(squareTypes.length))];
+		squares[i][j] = SQUARETYPES[(RND.nextInt(SQUARETYPES.length))];
 	    }
 	}
 	notifyListeners();
@@ -70,7 +72,7 @@ public class Board
 
     // Returnerar SquareType som är synlig på angiven koordinat
     public SquareType getVisibleSquareAt(int x, int y) {
-	falling = getFalling();        // Behövs denna? Falling är redan ett fält
+	// falling = getFalling();
 	if (falling == null) {
 	    return getSquareType(x, y);
 	} else {
@@ -95,10 +97,12 @@ public class Board
 	}
     }
 
+    // Metod som adderar lyssnare
     public void addBoardListener(BoardListener bl) {
 	boardListeners.add(bl);
     }
 
+    // Anropar alla lyssnare att brädet förändrats
     private void notifyListeners() {
 	for (BoardListener bl : boardListeners) {
 	    bl.boardChanged();
@@ -115,6 +119,7 @@ public class Board
 	    if (hasCollision()) {
 		gameOver = true;
 		System.out.println("Game Over");
+		falling = null;
 		return;
 	    }
 	    notifyListeners();
@@ -132,9 +137,7 @@ public class Board
 
     // Skapar en falling poly och sätter dess startposition (högst upp i mitten)
     private void setFalling() {
-	TetrominoMaker tetrominoMaker = new TetrominoMaker();
-	falling = tetrominoMaker.getPoly(RND.nextInt(squareTypes.length - 2)); // FÄLT
-	// falling = tetrominoMaker.getPoly(3);
+	falling = tetrominoMaker.getPoly(RND.nextInt(SQUARETYPES.length - 2));
 	fallingPos.setLocation(3, 0);
     }
 
@@ -195,12 +198,9 @@ public class Board
 	if (falling == null) {
 	    return;
 	}
-
 	Poly oldFalling = new Poly(falling);
-
 	if (dir == Direction.RIGHT) {
 	    falling = falling.rotate(true);
-
 	} else {
 	    falling = falling.rotate(false);
 	}
