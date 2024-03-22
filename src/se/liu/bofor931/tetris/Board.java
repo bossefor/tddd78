@@ -12,8 +12,9 @@ public class Board
     private int width;
     private final static int MARGIN = 2;
     private final static int DOUBLE_MARGIN = 2 * MARGIN;
+    private int halfBoard;
+    private final static int NON_BLOCK_BLOCKTYPES = 2;
     private final static Random RND = new Random();
-    private final static SquareType[] SQUARETYPES = SquareType.values();
     private TetrominoMaker tetrominoMaker = new TetrominoMaker();
     private Poly falling;	// null när inget block faller
     private Point fallingPos = new Point(); // (0, 0) om inget värde anges
@@ -24,7 +25,9 @@ public class Board
     public Board(final int width, final int height) {
 	this.width = width;
 	this.height = height;
-	squares = new SquareType[height + DOUBLE_MARGIN][width + DOUBLE_MARGIN];	// Marginal används så height och width bara hänvisar till spelplan
+	this.halfBoard = (width / 2) - 1;
+	this.falling = null;
+	squares = new SquareType[height + DOUBLE_MARGIN][width + DOUBLE_MARGIN]; // Marginal används så height och width bara hänvisar till spelplan
 	for (int i = 0; i < height + DOUBLE_MARGIN; i++) {	// Fyller marginalen med OUTSIDE och spelplanen med EMPTY
 	    for (int j = 0; j < width + DOUBLE_MARGIN; j++) {
 		if ((i < MARGIN || i >= height + MARGIN) || (j < MARGIN || j >= width + MARGIN)) {
@@ -63,7 +66,7 @@ public class Board
     public SquareType[][] randomSquareType() {
 	for (int i = 0; i < this.height; i++) {
 	    for (int j = 0; j < this.width; j++) {
-		squares[i][j] = SQUARETYPES[(RND.nextInt(SQUARETYPES.length))];
+		squares[i][j] = SquareType.values()[(RND.nextInt(SquareType.values().length))];
 	    }
 	}
 	notifyListeners();
@@ -137,8 +140,8 @@ public class Board
 
     // Skapar en falling poly och sätter dess startposition (högst upp i mitten)
     private void setFalling() {
-	falling = tetrominoMaker.getPoly(RND.nextInt(SQUARETYPES.length - 2));
-	fallingPos.setLocation(3, 0);
+	falling = tetrominoMaker.getPoly(RND.nextInt(SquareType.values().length - NON_BLOCK_BLOCKTYPES));
+	fallingPos.setLocation(halfBoard, 0);
     }
 
     // Flyttar falling polyn ett steg ned

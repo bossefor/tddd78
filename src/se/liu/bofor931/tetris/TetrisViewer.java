@@ -6,11 +6,9 @@ import java.awt.*;
 public class TetrisViewer
 {
     private JFrame frame = new JFrame("Tetris");
-    private Board viewingBoard;
     private TetrisComponent tetrisComponent;
 
     public TetrisViewer(Board viewingBoard) {
-	this.viewingBoard = viewingBoard;
 	tetrisComponent = new TetrisComponent(viewingBoard);
     }
 
